@@ -52,9 +52,9 @@
         <label class="opt"><input type="radio" name="interesse" value="Automóvel"> Automóvel</label>
         <label class="opt"><input type="radio" name="interesse" value="Investimento"> Investimento</label>
       </div>
-      <label for="parceiro">Parceiro / onde você viu</label>
-      <input id="parceiro" type="text" placeholder="Ex.: nome da lanchonete ou do evento">
-      <div class="hint" id="parceiroHint"></div>
+      <label for="parceiro">Lanchonete/restaurante parceiro</label>
+      <input id="parceiro" type="text" placeholder="Ex.: Lanchonete do Zé">
+      <div class="hint" id="parceiroHint">Escreva o nome do local onde você pegou o panfleto. É assim que a gente sabe em qual lanchonete/restaurante você concorre ao prêmio.</div>
       <label class="consent"><input id="consent" type="checkbox"> Autorizo a Fagecon a entrar em contato comigo pelo WhatsApp sobre meu interesse e, quando houver, sobre a campanha/sorteio do parceiro indicado.</label>
       <input id="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="erro" id="erro"></div>
@@ -89,7 +89,7 @@
   }
   if (parceiro) {
     parceiroInput.value = parceiro;
-    document.getElementById('parceiroHint').textContent = 'Já veio preenchido pelo QR Code. Confira se está certinho.';
+    document.getElementById('parceiroHint').textContent = 'Já veio preenchido pelo QR Code. Confira se é o local onde você pegou o panfleto — é nele que você concorre ao prêmio.';
   }
 
   // Máscara simples de telefone BR
