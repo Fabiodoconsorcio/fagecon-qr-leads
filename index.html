@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fagecon — Ficha de interesse</title>
+<meta name="description" content="Preencha a ficha e fale com a Fagecon pelo WhatsApp.">
+<style>
+  :root{--grafite:#2E2A2B;--vermelho:#D22027;--vermelho-escuro:#A8151C;--fundo:#171415;--card:#fff;--texto:#2E2A2B;--muted:#6f686b;--borda:#e7e1e2;--ok:#128C4B}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#4a3438 0,var(--fundo) 55%);color:var(--texto);min-height:100svh;padding:20px 16px 32px}
+  .wrap{max-width:520px;margin:0 auto}
+  .brand{text-align:center;color:#fff;padding:14px 0 20px}
+  .logo{font-size:34px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+  .logo span{color:var(--vermelho)}
+  .tag{margin-top:6px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#d8cfd1}
+  .card{background:var(--card);border-radius:22px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .badge{display:none;margin:0 auto 14px;width:fit-content;background:#fdf0f0;color:var(--vermelho-escuro);border:1px solid #f3c9cc;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  h1{font-size:27px;line-height:1.15;margin:0 0 8px;text-align:center}
+  .sub{color:var(--muted);font-size:16px;line-height:1.45;text-align:center;margin:0 0 22px}
+  label{display:block;font-size:14px;font-weight:700;margin:18px 0 8px}
+  input[type=text],input[type=tel]{width:100%;font-size:18px;padding:15px 14px;border:1.5px solid var(--borda);border-radius:14px;outline:none;background:#fff}
+  input:focus{border-color:var(--vermelho);box-shadow:0 0 0 4px rgba(210,32,39,.12)}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  .opts{display:grid;grid-template-columns:1fr;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--borda);border-radius:14px;padding:15px 14px;font-size:17px;font-weight:600;cursor:pointer;margin:0}
+  .opt input{width:20px;height:20px;accent-color:var(--vermelho);margin:0}
+  .opt:has(input:checked){border-color:var(--vermelho);background:#fdf0f0}
+  .consent{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.45;color:#4c4548;font-weight:500;margin-top:20px}
+  .consent input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--vermelho);margin-top:1px}
+  button{width:100%;margin-top:22px;border:0;border-radius:15px;padding:17px;font-size:18px;font-weight:800;color:#fff;background:linear-gradient(180deg,var(--vermelho),var(--vermelho-escuro));cursor:pointer}
+  button:active{transform:translateY(1px)}
+  .erro{display:none;background:#fdf0f0;border:1px solid #f3c9cc;color:var(--vermelho-escuro);padding:12px;border-radius:12px;font-size:14px;margin-top:16px}
+  .foot{color:#bdb2b5;text-align:center;font-size:12.5px;line-height:1.5;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><div class="logo">FAGE<span>CON</span></div><div class="tag">Consultoria Financeira</div></div>
+  <section class="card">
+    <div class="badge" id="badge"></div>
+    <h1 id="titulo">Quer dar o próximo passo?</h1>
+    <p class="sub" id="subtitulo">Preencha a ficha rapidinho. Ao enviar, abre o WhatsApp da Fagecon com seus dados prontos — é só apertar enviar.</p>
+    <form id="form" novalidate>
+      <label for="nome">Seu nome</label>
+      <input id="nome" type="text" autocomplete="name" placeholder="Nome completo" required>
+      <label for="whats">Seu WhatsApp</label>
+      <input id="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999" required>
+      <label>Qual é o seu interesse?</label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="interesse" value="Imóvel"> Imóvel</label>
+        <label class="opt"><input type="radio" name="interesse" value="Automóvel"> Automóvel</label>
+        <label class="opt"><input type="radio" name="interesse" value="Investimento"> Investimento</label>
+      </div>
+      <label for="parceiro">Parceiro / onde você viu</label>
+      <input id="parceiro" type="text" placeholder="Ex.: nome da lanchonete ou do evento">
+      <div class="hint" id="parceiroHint"></div>
+      <label class="consent"><input id="consent" type="checkbox"> Autorizo a Fagecon a entrar em contato comigo pelo WhatsApp sobre meu interesse e, quando houver, sobre a campanha/sorteio do parceiro indicado.</label>
+      <div class="erro" id="erro"></div>
+      <button type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </section>
+  <p class="foot">Fagecon Consultoria Financeira · Ipatinga e Governador Valadares/MG<br>Seus dados vão direto para o WhatsApp da Fagecon, sem cadastro em outro sistema.</p>
+</main>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var origem = (params.get('origem') || '').trim();
+  var parceiro = (params.get('parceiro') || '').trim();
+  var badge = document.getElementById('badge');
+  var parceiroInput = document.getElementById('parceiro');
+
+  if (origem === 'evento-09-01') {
+    badge.textContent = 'Evento · 09/01';
+    badge.style.display = 'block';
+    document.getElementById('titulo').textContent = 'Garanta sua participação';
+    document.getElementById('subtitulo').textContent = 'Para participar do evento de 09/01, preencha a ficha. Ao enviar, abre o WhatsApp da Fagecon com seus dados prontos — é só apertar enviar.';
+    if (!parceiro) parceiro = 'Evento 09/01';
+  } else if (origem === 'lanchonete') {
+    badge.textContent = 'Campanha parceira';
+    badge.style.display = 'block';
+    document.getElementById('titulo').textContent = 'Concorra a um prato da casa';
+    document.getElementById('subtitulo').textContent = 'Preencha a ficha, confira o nome da lanchonete parceira e envie. Você concorre a um prato da própria lanchonete, conforme as regras da campanha.';
+  }
+  if (parceiro) {
+    parceiroInput.value = parceiro;
+    document.getElementById('parceiroHint').textContent = 'Já veio preenchido pelo QR Code. Confira se está certinho.';
+  }
+
+  // Máscara simples de telefone BR
+  var whats = document.getElementById('whats');
+  whats.addEventListener('input', function(){
+    var d = whats.value.replace(/\D/g,'').slice(0,11);
+    if (d.length > 6) whats.value = '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);
+    else if (d.length > 2) whats.value = '('+d.slice(0,2)+') '+d.slice(2);
+    else if (d.length > 0) whats.value = '('+d;
+  });
+
+  document.getElementById('form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nome = document.getElementById('nome').value.trim();
+    var tel = whats.value.trim();
+    var telDigitos = tel.replace(/\D/g,'');
+    var interesseEl = document.querySelector('input[name=interesse]:checked');
+    var parceiroVal = parceiroInput.value.trim();
+    var consent = document.getElementById('consent').checked;
+    var erro = document.getElementById('erro');
+    function falha(msg){ erro.textContent = msg; erro.style.display='block'; erro.scrollIntoView({behavior:'smooth',block:'center'}); }
+    erro.style.display='none';
+    if (nome.length < 3) return falha('Escreva seu nome para a gente te identificar.');
+    if (telDigitos.length < 10) return falha('Confira seu WhatsApp com DDD, por favor.');
+    if (!interesseEl) return falha('Escolha seu interesse: imóvel, automóvel ou investimento.');
+    if (!consent) return falha('Marque a autorização de contato para enviar a ficha.');
+
+    var linhas = [
+      'Olá, sou ' + nome + '.',
+      'Preenchi a ficha pelo QR Code da Fagecon.',
+      'Meu WhatsApp: ' + tel,
+      'Interesse: ' + interesseEl.value
+    ];
+    if (parceiroVal) linhas.push('Parceiro/origem: ' + parceiroVal);
+    if (origem) linhas.push('Origem: ' + origem);
+    linhas.push('Autorizo o contato da Fagecon pelo WhatsApp.');
+    var url = 'https://wa.me/5531992398388?text=' + encodeURIComponent(linhas.join('\n'));
+    window.location.href = url;
+  });
+})();
+</script>
+</body>
+</html>
